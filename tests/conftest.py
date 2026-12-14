@@ -37,10 +37,16 @@ def client():
 
 
 @pytest.fixture()
-def auth_headers(client):
+def auth_headers(client, monkeypatch):
+    monkeypatch.setattr("routers.auth.ADMIN_REGISTRATION_KEY", "test-admin-key")
     response = client.post(
         "/api/auth/register",
-        json={"username": "warehouse-user", "password": "secure-pass-123"},
+        json={
+            "username": "warehouse-user",
+            "password": "secure-pass-123",
+            "role": "warehouse",
+        },
+        headers={"X-Admin-Key": "test-admin-key"},
     )
     assert response.status_code == 201
     response = client.post(

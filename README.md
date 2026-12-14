@@ -19,8 +19,8 @@ uvicorn main:app --reload
 ## إنشاء حسابات وصلاحيات
 
 - سجّل مستخدمًا عبر `POST /api/auth/register` ثم سجّل الدخول عبر `POST /api/auth/login`.
-- انسخ `access_token` إلى زر **Authorize** في Swagger. الحساب الجديد بدور `warehouse` افتراضيًا.
-- دور `viewer` يقرأ ويتتبع فقط. لإنشاء حساب `admin`، عيّن متغير البيئة `FRESHSUPPLY_ADMIN_KEY` وأرسل القيمة في ترويسة `X-Admin-Key`.
+- انسخ `access_token` إلى زر **Authorize** في Swagger. الحساب الجديد بدور `viewer` افتراضيًا.
+- دور `viewer` يقرأ ويتتبع فقط. لإنشاء حساب بدور `warehouse` أو `admin`، عيّن `FRESHSUPPLY_ADMIN_KEY` وأرسل القيمة في ترويسة `X-Admin-Key`.
 - رموز الدخول مؤقتة داخل ذاكرة التطبيق وتُلغى عند إعادة تشغيله؛ هذا نموذج تعليمي وليس إعداد مصادقة إنتاجيًا.
 
 ## المكونات

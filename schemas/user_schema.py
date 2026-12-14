@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class UserCreate(BaseModel):
     username: str = Field(min_length=3, max_length=80)
     password: str = Field(min_length=8, max_length=128)
-    role: Literal["admin", "warehouse", "viewer"] = "warehouse"
+    role: Literal["admin", "warehouse", "viewer"] = "viewer"
 
 
 class UserLogin(BaseModel):

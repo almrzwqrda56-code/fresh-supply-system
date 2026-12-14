@@ -43,14 +43,14 @@ def register(
     db: Session = Depends(get_db),
     x_admin_key: str | None = Header(default=None),
 ):
-    if user_data.role == "admin" and (
+    if user_data.role in {"admin", "warehouse"} and (
         not ADMIN_REGISTRATION_KEY
         or x_admin_key is None
         or x_admin_key != ADMIN_REGISTRATION_KEY
     ):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="إنشاء حساب مسؤول يتطلب مفتاح الإدارة المضبوط في FRESHSUPPLY_ADMIN_KEY.",
+            detail="إنشاء حساب بصلاحيات تشغيلية يتطلب مفتاح الإدارة المضبوط في FRESHSUPPLY_ADMIN_KEY.",
         )
     return AuthService.register(db, user_data)
 
