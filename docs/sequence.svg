@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+  <rect width="1100" height="650" fill="#f7faf9"/>
+  <text x="550" y="38" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#104e49">FreshSupply Core - Sequence: فحص الحرارة</text>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#153d39">
+    <rect x="55" y="70" width="190" height="52" rx="8" fill="#d9eeeb" stroke="#104e49" stroke-width="2"/>
+    <rect x="320" y="70" width="190" height="52" rx="8" fill="#d9eeeb" stroke="#104e49" stroke-width="2"/>
+    <rect x="585" y="70" width="190" height="52" rx="8" fill="#d9eeeb" stroke="#104e49" stroke-width="2"/>
+    <rect x="850" y="70" width="190" height="52" rx="8" fill="#d9eeeb" stroke="#104e49" stroke-width="2"/>
+    <text x="150" y="102">العميل</text><text x="415" y="102">API Router</text>
+    <text x="680" y="102">Inventory Service</text><text x="945" y="102">قاعدة البيانات</text>
+  </g>
+  <g stroke="#7b9692" stroke-width="2" stroke-dasharray="8 7">
+    <line x1="150" y1="122" x2="150" y2="610"/><line x1="415" y1="122" x2="415" y2="610"/>
+    <line x1="680" y1="122" x2="680" y2="610"/><line x1="945" y1="122" x2="945" y2="610"/>
+  </g>
+  <g stroke="#176c64" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#176c64"/></marker></defs>
+    <line x1="150" y1="175" x2="415" y2="175"/><line x1="415" y1="235" x2="680" y2="235"/>
+    <line x1="680" y1="295" x2="945" y2="295"/><line x1="945" y1="355" x2="680" y2="355"/>
+    <line x1="680" y1="415" x2="945" y2="415"/><line x1="945" y1="475" x2="680" y2="475"/>
+    <line x1="680" y1="535" x2="415" y2="535"/><line x1="415" y1="585" x2="150" y2="585"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#153d39">
+    <text x="160" y="163">1. POST product/{id}/temperature-audits</text>
+    <text x="425" y="223">2. تحقق المدخلات والدور</text>
+    <text x="690" y="283">3. audit_storage_conditions(id, temp)</text>
+    <text x="690" y="343" text-anchor="end">4. جلب المنتج حسب المعرف</text>
+    <text x="690" y="403">5. حفظ سجل الفحص (NORMAL / ALERT)</text>
+    <text x="690" y="463" text-anchor="end">6. نتيجة الفحص والسجل</text>
+    <text x="425" y="523" text-anchor="end">7. بناء استجابة JSON</text>
+    <text x="160" y="573">8. HTTP 200: الحالة، القراءة، الحد والتنبيه</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+  <rect width="1000" height="620" fill="#f7faf9"/>
+  <text x="500" y="42" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#104e49">FreshSupply Core - Use Case</text>
+  <rect x="250" y="75" width="510" height="500" rx="18" fill="white" stroke="#104e49" stroke-width="3"/>
+  <text x="505" y="105" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#104e49">النظام</text>
+  <g fill="#e2efed" stroke="#23877e" stroke-width="2">
+    <ellipse cx="505" cy="165" rx="130" ry="30"/><ellipse cx="505" cy="235" rx="130" ry="30"/>
+    <ellipse cx="505" cy="305" rx="130" ry="30"/><ellipse cx="505" cy="375" rx="130" ry="30"/>
+    <ellipse cx="505" cy="445" rx="130" ry="30"/><ellipse cx="505" cy="515" rx="130" ry="30"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#153d39">
+    <text x="505" y="171">تسجيل الدخول وإدارة الحساب</text>
+    <text x="505" y="241">تسجيل المنتجات وعرض المخزون</text>
+    <text x="505" y="311">فحص الحرارة وإصدار التنبيه</text>
+    <text x="505" y="381">إنشاء تقرير التلف</text>
+    <text x="505" y="451">إنشاء الشحنات وتتبعها</text>
+    <text x="505" y="521">تحديث حالة الشحنة</text>
+  </g>
+  <g stroke="#536b68" stroke-width="2" fill="none">
+    <path d="M170 220 L375 165 M170 220 L375 235 M170 220 L375 305 M170 220 L375 375 M170 220 L375 445 M170 220 L375 515"/>
+    <path d="M830 220 L635 165 M830 220 L635 235 M830 220 L635 305 M830 220 L635 375 M830 220 L635 445 M830 220 L635 515"/>
+  </g>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#153d39">
+    <text x="145" y="180">موظف المستودع</text><text x="145" y="202">(warehouse)</text>
+    <text x="855" y="180">مسؤول النظام</text><text x="855" y="202">(admin)</text>
+    <text x="145" y="380">قارئ</text><text x="145" y="402">(viewer)</text>
+  </g>
+  <g stroke="#536b68" stroke-width="2" fill="none">
+    <path d="M170 390 L375 165 M170 390 L375 235 M170 390 L375 445"/>
+  </g>
+</svg>
