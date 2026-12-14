@@ -59,6 +59,26 @@ def test_shipment_status_must_follow_workflow(client, auth_headers):
     assert response.status_code == 409
 
 
+def test_cancelling_shipment_restores_inventory(client, auth_headers):
+    product = create_product(client, auth_headers, quantity=10)
+    shipment = client.post(
+        "/api/shipments",
+        json={"product_id": product["id"], "quantity": 3, "destination": "مكة"},
+        headers=auth_headers,
+    ).json()
+
+    response = client.patch(
+        f"/api/shipments/{shipment['tracking_number']}/status",
+        json={"status": "cancelled"},
+        headers=auth_headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "cancelled"
+    products = client.get("/api/inventory/products", headers=auth_headers).json()
+    assert products[0]["quantity"] == 10
+
+
 def test_viewer_cannot_register_inventory(client):
     client.post(
         "/api/auth/register",

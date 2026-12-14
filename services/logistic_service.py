@@ -59,6 +59,11 @@ class LogisticService:
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f"لا يمكن نقل حالة الشحنة من {shipment.status} إلى {new_status}.",
             )
+        if new_status == "cancelled":
+            product = db.query(ProductModel).filter(ProductModel.id == shipment.product_id).first()
+            if product is None:
+                raise HTTPException(status_code=404, detail="المنتج المرتبط بالشحنة غير موجود.")
+            product.quantity += shipment.quantity
         shipment.status = new_status
         db.commit()
         db.refresh(shipment)
